@@ -1,0 +1,15 @@
+{
+  "label": "profile",
+  "faces": [
+    {
+      "box": [
+        940,
+        771,
+        1512,
+        1726
+      ],
+      "probability": 0.9999
+    }
+  ],
+  "verdict": "face detected (p > 0.8)"
+}

@@ -1,0 +1,10 @@
+# personal photographs: submitted to ORTUS, not published
+data/
+# heavy outputs (kept on Google Drive) and archives
+*.ply
+*.mp4
+*.zip
+# pretrained weights (licence)
+checkpoints/
+.ipynb_checkpoints/
+__pycache__/

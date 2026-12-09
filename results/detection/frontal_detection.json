@@ -1,0 +1,15 @@
+{
+  "label": "frontal",
+  "faces": [
+    {
+      "box": [
+        829,
+        1074,
+        1557,
+        2059
+      ],
+      "probability": 1.0
+    }
+  ],
+  "verdict": "face detected (p > 0.8)"
+}

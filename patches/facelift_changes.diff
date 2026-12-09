@@ -1,0 +1,51 @@
+diff --git a/gslrm/model/utils_transformer.py b/gslrm/model/utils_transformer.py
+index 4705728..a748300 100644
+--- a/gslrm/model/utils_transformer.py
++++ b/gslrm/model/utils_transformer.py
+@@ -171,14 +171,14 @@ class SelfAttention(nn.Module):
+                     k[:, :subset_attention_size, :, :].contiguous(),
+                     v[:, :subset_attention_size, :, :].contiguous(),
+                     attn_bias=None,
+-                    op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp),
++                    op=None,  # [CHANGED] T4 (sm75) has no FlashAttention; xformers picks a supported kernel
+                 )
+                 x_rest = xops.memory_efficient_attention(
+                     q[:, subset_attention_size:, :, :].contiguous(),
+                     k,
+                     v,
+                     attn_bias=None,
+-                    op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp),
++                    op=None,  # [CHANGED] T4 (sm75) has no FlashAttention; xformers picks a supported kernel
+                 )
+                 x = torch.cat([x_subset, x_rest], dim=1)
+             else:
+@@ -186,7 +186,7 @@ class SelfAttention(nn.Module):
+                 x = xops.memory_efficient_attention(
+                     q, k, v,
+                     attn_bias=None,
+-                    op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp),
++                    op=None,  # [CHANGED] T4 (sm75) has no FlashAttention; xformers picks a supported kernel
+                 )
+                 
+             x = rearrange(x, "b l nh dh -> b l (nh dh)")
+diff --git a/inference.py b/inference.py
+index 865cdf6..cb60e49 100644
+--- a/inference.py
++++ b/inference.py
+@@ -195,6 +195,7 @@ def process_single_image(
+             input_image = preprocess_image_without_cropping(input_image_np)
+     except Exception as e:
+         print(f"Failed to process {image_file}: {e}, applying fallback processing")
++        print(f"[FALLBACK] face detection failed for {image_file}: input is NOT face-aligned")  # [CHANGED]
+         try:
+             input_image = remove(input_image)
+             input_image = input_image.resize((DEFAULT_IMG_SIZE, DEFAULT_IMG_SIZE), Image.LANCZOS)
+@@ -392,6 +393,8 @@ if __name__ == "__main__":
+     parser.add_argument("--input_dir", "-i", type=str, help="Input directory containing images")
+     parser.add_argument("--output_dir", "-o", type=str, help="Output directory for results")
+     parser.add_argument("--auto_crop", action="store_true", default=True, help="Auto crop the face")
++    # [CHANGED] --auto_crop could not be disabled
++    parser.add_argument("--no_auto_crop", dest="auto_crop", action="store_false", help="Disable face detection/cropping")
+     parser.add_argument("--seed", type=int, default=4, help="Random seed")
+     parser.add_argument("--guidance_scale_2D", type=float, default=3.0, help="Guidance scale")
+     parser.add_argument("--step_2D", type=int, default=50, help="Number of diffusion steps")

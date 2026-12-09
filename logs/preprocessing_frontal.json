@@ -1,0 +1,29 @@
+{
+  "input": "/content/data/originals/frontal.JPG",
+  "stored_size_wh": [
+    3088,
+    2316
+  ],
+  "exif_orientation": 5,
+  "steps": [
+    {
+      "op": "exif_transpose",
+      "size_wh": [
+        2316,
+        3088
+      ]
+    },
+    {
+      "op": "horizontal_flip",
+      "reason": "front-camera mirror"
+    },
+    {
+      "op": "convert_rgb"
+    }
+  ],
+  "output": "/content/data/processed/frontal/frontal.png",
+  "output_size_wh": [
+    2316,
+    3088
+  ]
+}
