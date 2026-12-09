@@ -8,3 +8,6 @@ data/
 checkpoints/
 .ipynb_checkpoints/
 __pycache__/
+
+# full notebook with embedded images (> 25 MB, kept locally)
+FaceLift_Colab_with_images.ipynb
